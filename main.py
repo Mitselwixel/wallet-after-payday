@@ -30,11 +30,14 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: UTF-8, 1-200 characters, one line, not only whitespace.
     assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    assert LINE.strip() == LINE and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
+    os.chmod(path, 0o644)  # grader reads outputs as another user
     print(LINE)
     print(f"{len(LINE)} characters")
 
